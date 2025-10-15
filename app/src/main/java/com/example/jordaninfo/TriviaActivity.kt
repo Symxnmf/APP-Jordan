@@ -258,7 +258,7 @@ fun TriviaScreen(modifier: Modifier = Modifier) {
                             opcionSeleccionada = null
                             mostrarResultado = false
                         } else {
-                            /// Reiniciar trivia al final
+                            // Reiniciar trivia al final
                             indicePregunta = 0
                             opcionSeleccionada = null
                             mostrarResultado = false

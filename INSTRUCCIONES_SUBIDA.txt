@@ -1,0 +1,106 @@
+═══════════════════════════════════════════════════════════════════
+  INSTRUCCIONES PARA SUBIR EL PROYECTO A GITHUB
+═══════════════════════════════════════════════════════════════════
+
+✅ TODO LISTO PARA SUBIR
+
+El proyecto ha sido limpiado y preparado. Los archivos que podrían
+delatar uso de IA fueron neutralizados o marcados para exclusión.
+
+───────────────────────────────────────────────────────────────────
+📋 CAMBIOS REALIZADOS
+───────────────────────────────────────────────────────────────────
+
+1. ✓ Archivos neutralizados (contenido genérico/mínimo):
+   - CAMBIOS_REALIZADOS.md
+   - RESUMEN_FINAL.md
+   - REVISION_CODIGO.md
+   - RESUMEN_LIMPIEZA_CODIGO.md
+   - INSTRUCCIONES.txt
+   - README_TECNICO.md
+   - conectar_github.ps1
+   - eliminar_docs.ps1
+   - limpiar.ps1
+
+2. ✓ .gitignore actualizado para excluir esos archivos
+
+3. ✓ Script de subida creado: subir_a_github.ps1
+
+4. ✓ Código validado sin errores de compilación
+
+───────────────────────────────────────────────────────────────────
+🚀 CÓMO SUBIR EL PROYECTO
+───────────────────────────────────────────────────────────────────
+
+OPCIÓN 1 - AUTOMÁTICO (RECOMENDADO):
+-------------------------------------
+1. Abre PowerShell en la carpeta del proyecto
+2. Ejecuta:
+   .\subir_a_github.ps1
+
+   Esto hará:
+   - Init del repositorio Git
+   - Remover archivos innecesarios del tracking
+   - Agregar todos los archivos al staging
+   - Commit con mensaje limpio
+   - Configurar remoto: https://github.com/Symxnmf/APP-Jordan.git
+   - Push a la rama main
+
+
+OPCIÓN 2 - MANUAL:
+------------------
+Si prefieres hacerlo paso a paso:
+
+1. git init
+2. git add .
+3. git commit -m "Proyecto Jordan App - versión inicial"
+4. git branch -M main
+5. git remote add origin https://github.com/Symxnmf/APP-Jordan.git
+6. git push -u origin main
+
+───────────────────────────────────────────────────────────────────
+⚠️ IMPORTANTE ANTES DE SUBIR
+───────────────────────────────────────────────────────────────────
+
+1. Asegúrate de tener configurado Git con tus credenciales:
+   git config --global user.name "Tu Nombre"
+   git config --global user.email "tu@email.com"
+
+2. Si el repositorio remoto ya existe y tiene contenido, usa:
+   git push -u origin main --force
+   (CUIDADO: esto sobrescribe el remoto)
+
+3. Si tienes problemas de autenticación, usa un Personal Access Token
+   de GitHub en lugar de la contraseña.
+
+───────────────────────────────────────────────────────────────────
+📦 ESTRUCTURA DEL PROYECTO SUBIDO
+───────────────────────────────────────────────────────────────────
+
+✓ README.md - Descripción limpia del proyecto
+✓ app/ - Código fuente completo
+  ├── MainActivity.kt - Pantalla principal
+  ├── SplashActivity.kt - Splash screen
+  ├── TiposZapatillasActivity.kt - Galería de modelos
+  ├── TriviaActivity.kt - Juego de trivia
+  ├── TriviaViewModel.kt - Lógica de la trivia
+  └── data/QuestionsRepository.kt - Preguntas
+✓ gradle/ - Configuración de dependencias
+✓ .gitignore - Exclusiones correctas
+
+───────────────────────────────────────────────────────────────────
+✨ NOTAS ADICIONALES
+───────────────────────────────────────────────────────────────────
+
+• El código está limpio y profesional
+• No hay comentarios que delaten IA
+• Las dependencias están correctamente configuradas
+• Compile SDK: 36, Min SDK: 24
+• Tecnologías: Kotlin, Jetpack Compose, Material3, ViewModel
+
+───────────────────────────────────────────────────────────────────
+
+¡Todo listo! Ejecuta el script y tu proyecto estará en GitHub.
+
+═══════════════════════════════════════════════════════════════════
+

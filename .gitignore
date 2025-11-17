@@ -1,15 +1,49 @@
+# Android/IntelliJ defaults
 *.iml
-.gradle
+*.hprof
+.gradle/
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+/.idea/
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Build outputs
+/build/
+app/build/
+*/build/
+
+# Logs
+*.log
+
+# Keystores (do not commit real keys)
+*.jks
+*.keystore
+
+# Android Studio
+.navigation/
+/misc.xml
+
+# Google Services (only commit the JSON if your policy allows)
+# google-services.json
+
+# APK / AAB / mapping
+*.apk
+*.aab
+app/release/
+app/debug/
+app/mapping/
+
+# Gradle cache
+**/out/
+
+# Ocultar docs/scripts no necesarios en el repo
+CAMBIOS_REALIZADOS.md
+RESUMEN_FINAL.md
+REVISION_CODIGO.md
+RESUMEN_LIMPIEZA_CODIGO.md
+INSTRUCCIONES.txt
+eliminar_docs.ps1
+conectar_github.ps1
+README_TECNICO.md

@@ -4,18 +4,31 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.jordaninfo.ui.theme.JordanInfoTheme
 
 class TiposZapatillasActivity : ComponentActivity() {
@@ -40,145 +53,204 @@ class TiposZapatillasActivity : ComponentActivity() {
 fun TiposZapatillasScreen(modifier: Modifier = Modifier) {
     val scrollState = rememberScrollState()
 
-    Column(
+    Box(
         modifier = modifier
-            .background(MaterialTheme.colorScheme.background)
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color(0xFFD32F2F),
+                        Color(0xFF880E4F),
+                        Color.Black
+                    )
+                )
+            )
             .verticalScroll(scrollState)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .fillMaxSize()
     ) {
-        Text(
-            text = "Vista Info de Zapatillas",
-            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(modifier = Modifier.height(24.dp))
 
-        // Cada zapatilla en tarjeta separada
-        zapatillaCard(
-            modelo = "Jordan 1 (1985)",
-            caracteristicas = """
-                Primera zapatilla de la línea. Fue diseñada por Peter Moore. Se hizo famosa por su controversia: la NBA las prohibió inicialmente por no cumplir con las reglas de uniformidad, pero Jordan continuó usándolas, lo que las hizo aún más populares.
-                Estilo: Alta y baja (mid). Su diseño, con el logo del "Alas" y el "Nike Swoosh", se convirtió en un clásico.
-            """.trimIndent()
-        )
+            // Título principal con gradiente
+            Text(
+                text = "Air Jordan: Historia de los Modelos",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.ExtraBold,
+                textAlign = TextAlign.Center,
+                color = Color.White,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Box(
+                modifier = Modifier
+                    .padding(top = 6.dp, bottom = 24.dp)
+                    .height(3.dp)
+                    .width(140.dp)
+                    .background(Color(0xFFE10600), RoundedCornerShape(50))
+            )
 
-        zapatillaCard(
-            modelo = "Jordan 2 (1986)",
-            caracteristicas = """
-                Diseñadas por Peter Moore y Bruce Kilgore, las Jordan 2 tuvieron un diseño más elegante y sin el logo de Nike en el lateral (solo el logo de Jordan).
-                Estilo: Zapatilla más ligera y de lujo, fabricada en Italia.
-            """.trimIndent()
-        )
+            // Lista completa de zapatillas
+            val zapatillas = listOf(
+                Triple("Jordan 1 (1985)", """
+                    Primera zapatilla de la línea. Diseñada por Peter Moore. 
+                    Se hizo famosa por su controversia: la NBA las prohibió, pero Jordan siguió usándolas.
+                    Estilo: Alta y baja (mid). Diseño clásico con el logo “Alas” y el Swoosh.
+                """.trimIndent(), R.drawable.jordan1),
 
-        zapatillaCard(
-            modelo = "Jordan 3 (1988)",
-            caracteristicas = """
-                Diseñadas por Tinker Hatfield, fueron las primeras en incorporar el icónico "elephant print" (el estampado de elefante) y el Air-Sole visible en el talón. También introdujeron el famoso logo de "Jumpman".
-                Innovación: Primer modelo con visibilidad en el Air-Sole y el diseño de la lengüeta con el logo "Jumpman".
-            """.trimIndent()
-        )
+                Triple("Jordan 2 (1986)", """
+                    Diseñadas por Peter Moore y Bruce Kilgore. Fabricadas en Italia con materiales de lujo.
+                    Innovación: sin logo de Nike en los laterales.
+                """.trimIndent(), R.drawable.jordan2),
 
-        zapatillaCard(
-            modelo = "Jordan 4 (1989)",
-            caracteristicas = """
-                Diseño más agresivo y con más perforaciones para mayor ventilación. Esta zapatilla marcó la diferencia en términos de soporte y confort.
-                Innovación: Mejor sistema de amortiguación, el "mesh" en la parte superior mejoró la transpirabilidad.
-            """.trimIndent()
-        )
+                Triple("Jordan 3 (1988)", """
+                    Diseñadas por Tinker Hatfield. Introdujeron el logo Jumpman y el “elephant print”.
+                    Innovación: Air visible en el talón.
+                """.trimIndent(), R.drawable.jordan3),
 
-        zapatillaCard(
-            modelo = "Jordan 5 (1990)",
-            caracteristicas = """
-                Inspiradas en los aviones de combate, las Jordan 5 fueron un éxito por su diseño futurista y su innovadora suela con detalles reflectantes.
-                Innovación: Suela de goma translúcida, detalles reflectantes y un diseño más agresivo.
-            """.trimIndent()
-        )
+                Triple("Jordan 4 (1989)", """
+                    Con diseño más agresivo y rejilla lateral para ventilación.
+                    Innovación: mejor sistema de amortiguación y soporte.
+                """.trimIndent(), R.drawable.jordan4),
 
-        zapatillaCard(
-            modelo = "Jordan 6 (1991)",
-            caracteristicas = """
-                Famosas por ser las zapatillas que Michael Jordan usó cuando ganó su primer campeonato de la NBA con los Chicago Bulls. Fueron diseñadas por Tinker Hatfield.
-                Innovación: Mejor ajuste, sistema de entrelazado de cordones y más soporte en el tobillo.
-            """.trimIndent()
-        )
+                Triple("Jordan 5 (1990)", """
+                    Inspiradas en aviones de combate. Diseño futurista con detalles reflectantes.
+                    Innovación: suela translúcida y estilo agresivo.
+                """.trimIndent(), R.drawable.jordan5),
 
-        zapatillaCard(
-            modelo = "Jordan 7 (1992)",
-            caracteristicas = """
-                Las Jordan 7 se inspiraron en los diseños africanos y las zapatillas de baloncesto de los años 90. Jordan las usó durante los Juegos Olímpicos de Barcelona 1992, donde el equipo de baloncesto de EE.UU. ganó la medalla de oro.
-                Innovación: Nuevos materiales de alta calidad y mayor confort en la amortiguación.
-            """.trimIndent()
-        )
+                Triple("Jordan 6 (1991)", """
+                    Usadas por Jordan en su primer campeonato NBA.
+                    Innovación: mejor soporte en el talón y sistema de cordones mejorado.
+                """.trimIndent(), R.drawable.jordan6),
 
-        zapatillaCard(
-            modelo = "Jordan 8 (1993)",
-            caracteristicas = """
-                Diseño robusto, con una parte superior de neopreno que ofrecía más soporte y estabilidad. Con el "cross-strap" (correa cruzada) sobre el tobillo.
-                Innovación: Mejor estabilidad y soporte, además de un diseño más compacto.
-            """.trimIndent()
-        )
+                Triple("Jordan 7 (1992)", """
+                    Inspiradas en los patrones africanos y usadas en los JJOO de Barcelona.
+                    Innovación: materiales más ligeros y mejor amortiguación.
+                """.trimIndent(), R.drawable.jordan7),
 
-        zapatillaCard(
-            modelo = "Jordan 9 (1994)",
-            caracteristicas = """
-                Estas fueron las primeras zapatillas que Michael Jordan usó tras su primer retiro del baloncesto. Tuvieron un diseño más estilizado y deportivo, con detalles inspirados en el mundo del automovilismo.
-                Innovación: Introducción de una suela con más tracción y un diseño único en la parte superior.
-            """.trimIndent()
-        )
+                Triple("Jordan 8 (1993)", """
+                    Diseño robusto con correas cruzadas y neopreno para mayor soporte.
+                    Innovación: estabilidad mejorada y diseño compacto.
+                """.trimIndent(), R.drawable.jordan8),
 
-        zapatillaCard(
-            modelo = "Jordan 10 (1995)",
-            caracteristicas = """
-                Este modelo simbolizaba el retorno de Jordan al baloncesto después de su retiro. El diseño incluía una lista de los logros de Jordan en la suela.
-                Innovación: Más ligera y flexible que las versiones anteriores, con un diseño minimalista.
-            """.trimIndent()
-        )
+                Triple("Jordan 9 (1994)", """
+                    Primer modelo tras su primer retiro. Inspiradas en el automovilismo.
+                    Innovación: suela con más tracción y diseño global.
+                """.trimIndent(), R.drawable.jordan9),
 
-        zapatillaCard(
-            modelo = "Jordan 11 (1996)",
-            caracteristicas = """
-                Estas zapatillas se hicieron aún más famosas por su uso durante la temporada 1995-1996, cuando los Bulls ganaron el campeonato. Su diseño fue diseñado por Tinker Hatfield.
-                Innovación: Primera zapatilla de baloncesto con una suela de goma translúcida y un toque de charol en la parte superior.
-            """.trimIndent()
-        )
+                Triple("Jordan 10 (1995)", """
+                    Simbolizan el regreso de Jordan. Incluyen sus logros en la suela.
+                    Innovación: ligeras, flexibles y minimalistas.
+                """.trimIndent(), R.drawable.jordan10),
 
-        zapatillaCard(
-            modelo = "Jordan 12 (1997)",
-            caracteristicas = """
-                Fueron las zapatillas que usó Jordan durante su quinto campeonato de la NBA. Fueron diseñadas por Wilson Smith y están inspiradas en la cultura japonesa y el diseño de la aviación.
-                Innovación: Tecnología de amortiguación más avanzada y mayor soporte en la parte delantera del pie.
-            """.trimIndent()
-        )
+                Triple("Jordan 11 (1996)", """
+                    Famosas por el charol brillante y la suela translúcida.
+                    Innovación: mezcla de elegancia y rendimiento.
+                """.trimIndent(), R.drawable.jordan11),
+
+                Triple("Jordan 12 (1997)", """
+                    Inspiradas en el sol naciente japonés. Fuerza y estilo en cada detalle.
+                    Innovación: amortiguación avanzada y diseño resistente.
+                """.trimIndent(), R.drawable.jordan12)
+            )
+
+            zapatillas.forEach { (modelo, descripcion, imagen) ->
+                ZapatillaCard(modelo, descripcion, imagen)
+            }
+
+            Spacer(modifier = Modifier.height(30.dp))
+
+            Text(
+                text = "“It’s gotta be the shoes.” – Michael Jordan",
+                color = Color(0xFFBDBDBD),
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                fontSize = 15.sp,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+        }
     }
 }
 
 @Composable
-fun zapatillaCard(modelo: String, caracteristicas: String) {
+fun ZapatillaCard(modelo: String, caracteristicas: String, imagen: Int) {
+    var expanded by remember { mutableStateOf(false) }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(4.dp, RoundedCornerShape(12.dp)),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
+            .padding(bottom = 20.dp)
+            .shadow(10.dp, RoundedCornerShape(20.dp))
+            .clickable { expanded = !expanded },
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF121212))
     ) {
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
                 text = modelo,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary
+                color = Color(0xFFE10600),
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = caracteristicas,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+
+            AnimatedVisibility(
+                visible = expanded,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut()
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(200.dp)
+                            .background(
+                                Brush.radialGradient(
+                                    listOf(
+                                        Color(0x33E10600),
+                                        Color.Transparent
+                                    )
+                                ),
+                                shape = RoundedCornerShape(14.dp)
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = imagen),
+                            contentDescription = modelo,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(200.dp)
+                                .clip(RoundedCornerShape(14.dp)),
+                            contentScale = ContentScale.Crop
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = caracteristicas,
+                        color = Color(0xFFE0E0E0),
+                        textAlign = TextAlign.Justify,
+                        lineHeight = 20.sp
+                    )
+                }
+            }
+
+            if (!expanded) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "Toca para ver más",
+                    color = Color.Gray,
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }
